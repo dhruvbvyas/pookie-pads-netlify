@@ -164,15 +164,6 @@
     }
   }
 
-  // Snow lying on top of something: a wavy white band
-  function drift(cls) {
-    const d = document.createElement("div");
-    d.className = "xdrift " + cls;
-    d.setAttribute("aria-hidden", "true");
-    d.innerHTML = `<svg ${svgNS} viewBox="0 0 1200 40" preserveAspectRatio="none"><defs><linearGradient id="xsg-${cls}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E3ECF7"/></linearGradient></defs><path d="M0 40 V18 Q60 2 130 14 T270 12 T420 16 T560 8 T700 16 T850 10 T990 16 T1120 8 T1200 14 V40Z" fill="url(#xsg-${cls})"/></svg>`;
-    return d;
-  }
-
   // ---------- place them ----------
   // Countdown to Christmas in the top bar (India time)
   const announce = document.querySelector(".announce");
@@ -212,8 +203,7 @@
       `<img class="xbauble xbauble--a" src="${IMG}bauble-red.webp" width="120" height="310" alt="" aria-hidden="true">
        <img class="xbauble xbauble--b" src="${IMG}bauble-gold.webp" width="120" height="310" alt="" aria-hidden="true">
        <img class="xbauble xbauble--c" src="${IMG}bauble-pink.webp" width="120" height="310" alt="" aria-hidden="true">`);
-    hero.appendChild(drift("xdrift--hero"));
-  }
+ }
 
   const copy = document.querySelector(".hero__copy");
   if (copy) {
@@ -229,17 +219,25 @@
     art.insertAdjacentHTML("afterbegin",
       `<span class="xglow" aria-hidden="true"></span>
        <img class="xtree" src="${IMG}tree-900.webp" srcset="${IMG}tree-520.webp 520w, ${IMG}tree-900.webp 900w" sizes="(min-width: 900px) 40vw, 80vw" width="900" height="1187" alt="" aria-hidden="true">
-       <span class="xsnowbed" aria-hidden="true"></span>`);
-    art.insertAdjacentHTML("beforeend",
-      `<button class="xgift xgift--red" type="button" aria-label="Open a surprise gift"><img src="${IMG}gift-red.webp" width="260" height="252" alt=""></button>
-       <button class="xgift xgift--green" type="button" aria-label="Open a surprise gift"><img src="${IMG}gift-green.webp" width="260" height="250" alt=""></button>`);
+       <span class="xsnowbed" aria-hidden="true"></span>
+       <span class="xhoho" aria-hidden="true"><span>HO</span> <span>HO</span> <span>HO!</span></span>`);
+    // Each present is an open box, a Pookie pad hidden inside it, and a lid on top
+    const present = (c, h) => `<button class="xgift xgift--${c}" type="button" aria-label="Open a surprise gift">
+        <img class="xgift__pad" src="assets/img/pookie-pad-400.webp?v=3" width="400" height="638" alt="">
+        <img class="xgift__body" src="${IMG}gift-${c}-body.webp" width="260" height="${h}" alt="">
+        <img class="xgift__lid" src="${IMG}gift-${c}-lid.webp" width="260" height="${h}" alt="">
+      </button>`;
+    art.insertAdjacentHTML("beforeend", present("red", 252) + present("green", 250));
+    let first = true;
     art.querySelectorAll(".xgift").forEach((g) => {
       g.addEventListener("click", () => {
-        g.classList.remove("is-open"); void g.offsetWidth; g.classList.add("is-open");
+        if (g.classList.contains("is-open")) return;
+        g.classList.add("is-open");
         const r = g.getBoundingClientRect();
-        confetti(r.left + r.width / 2, r.top + r.height * 0.25);
-        say(g, pick(GIFT_LINES));
-        setTimeout(() => g.classList.remove("is-open"), 900);
+        setTimeout(() => confetti(r.left + r.width / 2, r.top + r.height * 0.2), calm ? 0 : 250);
+        say(g, first ? "HO HO HO! 🎅 A Pookie for you!" : pick(GIFT_LINES));
+        first = false;
+        setTimeout(() => g.classList.remove("is-open"), calm ? 2000 : 3200);
       });
     });
   }
@@ -251,9 +249,6 @@
     const el = document.querySelector(sel);
     if (el) el.insertAdjacentHTML("beforeend", ` ${flake}`);
   }
-
-  const footer = document.querySelector(".footer");
-  if (footer) footer.prepend(drift("xdrift--footer"));
 
   snow();
 

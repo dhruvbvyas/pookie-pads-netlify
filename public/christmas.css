@@ -171,13 +171,43 @@
   -webkit-tap-highlight-color: transparent; transform-origin: 50% 100%;
   animation: xwiggle 4s ease-in-out infinite;
 }
-.xgift img { display: block; width: 100%; height: auto; filter: drop-shadow(0 12px 12px rgba(0, 0, 0, .45)); }
+.xgift img { display: block; width: 100%; height: auto; }
+.xgift__body { position: relative; z-index: 2; filter: drop-shadow(0 12px 12px rgba(0, 0, 0, .45)); }
+.xgift__lid { position: absolute; left: 0; top: 0; z-index: 3; transform-origin: 30% 45%; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .35)); }
+.xgift__pad { position: absolute; left: 17%; bottom: 30%; z-index: 1; width: 66% !important; opacity: 0; transform: translateY(30%); filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .4)) drop-shadow(0 0 16px rgba(255, 231, 163, .55)); }
 .xgift--red { width: 23%; left: -9%; bottom: -3%; --tilt: -4deg; }
 .xgift--green { width: 19%; right: 30%; bottom: -4%; --tilt: 5deg; animation-delay: -2s; }
 .xgift:hover { scale: 1.07; }
-.xgift.is-open { animation: xpop .8s var(--ease-jelly); }
+.xgift.is-open { animation: none; rotate: var(--tilt, 0deg); scale: 1; }
+.xgift.is-open .xgift__lid { animation: xlid 3.2s var(--ease-out) both; }
+.xgift.is-open .xgift__pad { animation: xpad 3.2s var(--ease-out) both; }
+.xgift.is-open .xgift__body { animation: xshake .35s ease-in-out; }
 @keyframes xwiggle { 0%, 84%, 100% { rotate: var(--tilt, 0deg); } 87% { rotate: calc(var(--tilt, 0deg) - 9deg); } 90% { rotate: calc(var(--tilt, 0deg) + 9deg); } 93% { rotate: calc(var(--tilt, 0deg) - 5deg); } }
-@keyframes xpop { 0% { translate: 0 0; scale: 1; } 30% { translate: 0 -26px; scale: 1.12 .92; } 60% { translate: 0 0; scale: .95 1.06; } 100% { translate: 0 0; scale: 1; } }
+@keyframes xshake { 25% { rotate: -5deg; } 50% { rotate: 5deg; } 75% { rotate: -3deg; } }
+@keyframes xlid {
+  0% { transform: none; }
+  10% { transform: translate(-6%, -40%) rotate(-14deg); }
+  22%, 80% { transform: translate(-42%, -66%) rotate(-34deg); }
+  100% { transform: none; }
+}
+@keyframes xpad {
+  0%, 9% { opacity: 0; transform: translateY(30%) scale(.8); }
+  26% { opacity: 1; transform: translateY(-88%) scale(1.06) rotate(-3deg); }
+  34%, 78% { opacity: 1; transform: translateY(-80%) scale(1) rotate(2deg); }
+  92% { opacity: 1; transform: translateY(10%) scale(.9); }
+  100% { opacity: 0; transform: translateY(30%) scale(.8); }
+}
+
+/* HO HO HO! bouncing beside the tree */
+.xhoho {
+  position: absolute; z-index: 6; left: -6%; top: 7%; rotate: -12deg; white-space: nowrap; pointer-events: none;
+  font: 800 clamp(1.5rem, 3.4vw, 2.6rem)/1 var(--font-display); letter-spacing: .02em;
+  color: #FFE7A3; text-shadow: 0 3px 0 #B8860B, 0 6px 14px rgba(0, 0, 0, .45), 0 0 26px rgba(242, 193, 78, .55);
+}
+.xhoho span { display: inline-block; animation: xho 1.8s ease-in-out infinite; }
+.xhoho span:nth-child(2) { animation-delay: .15s; }
+.xhoho span:nth-child(3) { animation-delay: .3s; color: #FFB3D1; text-shadow: 0 3px 0 #C2125C, 0 6px 14px rgba(0, 0, 0, .45), 0 0 26px rgba(255, 111, 174, .55); }
+@keyframes xho { 0%, 55%, 100% { transform: none; } 18% { transform: translateY(-12px) rotate(-6deg) scale(1.12); } 34% { transform: translateY(0) rotate(3deg); } }
 
 /* Speech bubble for the gifts */
 .xbubble {
@@ -190,15 +220,9 @@
 .xbubble::after { content: ""; position: absolute; left: 50%; top: 100%; margin-left: -6px; border: 6px solid transparent; border-top-color: #fff; }
 .xbubble.is-on { animation: xbubble 2.6s var(--ease-jelly) forwards; }
 @keyframes xbubble { 0% { scale: 0; } 12%, 85% { scale: 1; } 100% { scale: 0; } }
+.xgift .xbubble { bottom: 232%; }
 .xgift--red .xbubble { left: 10%; translate: 0 0; transform-origin: 20% 100%; }
 .xgift--red .xbubble::after { left: 30%; }
-
-/* Snow drifts */
-.xdrift { position: absolute; left: 0; right: 0; height: 34px; pointer-events: none; z-index: 2; }
-.xdrift svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 -3px 6px rgba(255, 255, 255, .25)); }
-.xdrift--hero { bottom: -1px; }
-.xmas .footer { position: relative; padding-top: calc(var(--space-5) + 20px); }
-.xdrift--footer { top: -1px; transform: scaleY(-1); }
 
 /* Snowflake next to a few headings */
 .xflake { display: inline-block; width: .8em; height: .8em; vertical-align: .02em; margin-left: .1em; color: #CFE6FF; filter: drop-shadow(0 0 6px rgba(207, 230, 255, .8)); animation: xspin 12s linear infinite; }
@@ -226,5 +250,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .xbulb, .xbauble, .xflake, .xmas .announce::after, .xbokeh, .xglow, .xgift, .xmas-sticker__bell { animation: none; }
+  .xbulb, .xbauble, .xflake, .xmas .announce::after, .xbokeh, .xglow, .xgift, .xmas-sticker__bell, .xhoho span { animation: none; }
 }
