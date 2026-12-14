@@ -171,33 +171,69 @@
   -webkit-tap-highlight-color: transparent; transform-origin: 50% 100%;
   animation: xwiggle 4s ease-in-out infinite;
 }
-.xgift img { display: block; width: 100%; height: auto; }
+.xgift > img { display: block; width: 100%; height: auto; }
+.xgift { container-type: inline-size; }
 .xgift__body { position: relative; z-index: 2; filter: drop-shadow(0 12px 12px rgba(0, 0, 0, .45)); }
 .xgift__lid { position: absolute; left: 0; top: 0; z-index: 3; transform-origin: 30% 45%; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .35)); }
-.xgift__pad { position: absolute; left: 17%; bottom: 30%; z-index: 1; width: 66% !important; opacity: 0; transform: translateY(30%); filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .4)) drop-shadow(0 0 16px rgba(255, 231, 163, .55)); }
 .xgift--red { width: 23%; left: -9%; bottom: -3%; --tilt: -4deg; }
 .xgift--green { width: 19%; right: 30%; bottom: -4%; --tilt: 5deg; animation-delay: -2s; }
 .xgift:hover { scale: 1.07; }
+
+/* Jack-in-the-box: a Pookie packet on a 3D spring, hidden inside until the lid flies off */
+.xgift__pop {
+  position: absolute; left: 50%; bottom: 56%; width: 80%; translate: -50% 0; z-index: 1;
+  display: flex; flex-direction: column; align-items: center; opacity: 0; pointer-events: none;
+}
+.xgift__packet { display: block; width: 100%; height: auto; transform-origin: 50% 100%; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .45)) drop-shadow(0 0 14px rgba(255, 231, 163, .45)); }
+.xgift__spring { width: 26%; height: 0; margin-top: -4%; background: url("assets/img/xmas/spring.webp") center / 100% 100% no-repeat; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, .4)); }
+
 .xgift.is-open { animation: none; rotate: var(--tilt, 0deg); scale: 1; }
-.xgift.is-open .xgift__lid { animation: xlid 3.2s var(--ease-out) both; }
-.xgift.is-open .xgift__pad { animation: xpad 3.2s var(--ease-out) both; }
 .xgift.is-open .xgift__body { animation: xshake .35s ease-in-out; }
+.xgift.is-open .xgift__lid { animation: xlid 3.8s var(--ease-out) both; }
+.xgift.is-open .xgift__pop { animation: xshow 3.8s linear both; }
+.xgift.is-open .xgift__spring { animation: xspring 3.8s ease-in-out both; }
+.xgift.is-open .xgift__packet { animation: xwobble 3.8s ease-in-out both; }
 @keyframes xwiggle { 0%, 84%, 100% { rotate: var(--tilt, 0deg); } 87% { rotate: calc(var(--tilt, 0deg) - 9deg); } 90% { rotate: calc(var(--tilt, 0deg) + 9deg); } 93% { rotate: calc(var(--tilt, 0deg) - 5deg); } }
 @keyframes xshake { 25% { rotate: -5deg; } 50% { rotate: 5deg; } 75% { rotate: -3deg; } }
 @keyframes xlid {
   0% { transform: none; }
-  10% { transform: translate(-6%, -40%) rotate(-14deg); }
-  22%, 80% { transform: translate(-42%, -66%) rotate(-34deg); }
+  8% { transform: translate(-6%, -40%) rotate(-14deg); }
+  18%, 84% { transform: translate(-46%, -62%) rotate(-36deg); }
   100% { transform: none; }
 }
-@keyframes xpad {
-  0%, 9% { opacity: 0; transform: translateY(30%) scale(.8); }
-  26% { opacity: 1; transform: translateY(-88%) scale(1.06) rotate(-3deg); }
-  34%, 78% { opacity: 1; transform: translateY(-80%) scale(1) rotate(2deg); }
-  92% { opacity: 1; transform: translateY(10%) scale(.9); }
-  100% { opacity: 0; transform: translateY(30%) scale(.8); }
+@keyframes xshow { 0%, 7% { opacity: 0; } 10%, 90% { opacity: 1; } 96%, 100% { opacity: 0; } }
+/* the spring shoots up, overshoots and bounces before settling, then squashes back into the box */
+@keyframes xspring {
+  0%, 8% { height: 0; }
+  18% { height: 105cqw; }
+  25% { height: 62cqw; }
+  32% { height: 92cqw; }
+  39% { height: 70cqw; }
+  46% { height: 84cqw; }
+  53% { height: 74cqw; }
+  60%, 66% { height: 80cqw; }
+  73% { height: 76cqw; }
+  80% { height: 80cqw; }
+  92%, 100% { height: 0; }
 }
-
+@keyframes xwobble {
+  0%, 14% { transform: none; }
+  20% { transform: rotate(-14deg) scale(1.04); }
+  27% { transform: rotate(11deg); }
+  34% { transform: rotate(-8deg); }
+  41% { transform: rotate(6deg); }
+  48% { transform: rotate(-4deg); }
+  56% { transform: rotate(3deg); }
+  64% { transform: rotate(-2deg); }
+  72% { transform: rotate(2deg); }
+  80%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xgift.is-open .xgift__pop, .xgift.is-open .xgift__spring, .xgift.is-open .xgift__packet { animation: none; }
+  .xgift.is-open .xgift__pop { opacity: 1; }
+  .xgift.is-open .xgift__spring { height: 80cqw; }
+  .xgift.is-open .xgift__lid { animation: none; transform: translate(-46%, -62%) rotate(-36deg); }
+}
 /* HO HO HO! bouncing beside the tree */
 .xhoho {
   position: absolute; z-index: 6; left: -6%; top: 7%; rotate: -12deg; white-space: nowrap; pointer-events: none;
@@ -208,21 +244,6 @@
 .xhoho span:nth-child(2) { animation-delay: .15s; }
 .xhoho span:nth-child(3) { animation-delay: .3s; color: #FFB3D1; text-shadow: 0 3px 0 #C2125C, 0 6px 14px rgba(0, 0, 0, .45), 0 0 26px rgba(255, 111, 174, .55); }
 @keyframes xho { 0%, 55%, 100% { transform: none; } 18% { transform: translateY(-12px) rotate(-6deg) scale(1.12); } 34% { transform: translateY(0) rotate(3deg); } }
-
-/* Speech bubble for the gifts */
-.xbubble {
-  position: absolute; left: 50%; bottom: calc(100% + 8px); z-index: 10;
-  padding: 7px 12px; border-radius: 14px; white-space: nowrap;
-  background: #fff; color: var(--plum); font: 700 .85rem/1.2 var(--font-body);
-  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .55);
-  translate: -50% 0; scale: 0; transform-origin: 50% 100%; pointer-events: none;
-}
-.xbubble::after { content: ""; position: absolute; left: 50%; top: 100%; margin-left: -6px; border: 6px solid transparent; border-top-color: #fff; }
-.xbubble.is-on { animation: xbubble 2.6s var(--ease-jelly) forwards; }
-@keyframes xbubble { 0% { scale: 0; } 12%, 85% { scale: 1; } 100% { scale: 0; } }
-.xgift .xbubble { bottom: 232%; }
-.xgift--red .xbubble { left: 10%; translate: 0 0; transform-origin: 20% 100%; }
-.xgift--red .xbubble::after { left: 30%; }
 
 /* Snowflake next to a few headings */
 .xflake { display: inline-block; width: .8em; height: .8em; vertical-align: .02em; margin-left: .1em; color: #CFE6FF; filter: drop-shadow(0 0 6px rgba(207, 230, 255, .8)); animation: xspin 12s linear infinite; }

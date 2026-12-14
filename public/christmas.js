@@ -47,7 +47,7 @@
     return `<svg ${svgNS} viewBox="0 0 ${width} ${drop + 34}" width="${width}" height="${drop + 34}" aria-hidden="true"><defs>${defs}</defs>${wire}${bulbs}</svg>`;
   }
 
-  // ---------- confetti and speech bubbles ----------
+  // ---------- confetti ----------
   function confetti(x, y, n = 28) {
     if (calm) return;
     for (let i = 0; i < n; i++) {
@@ -62,15 +62,6 @@
       setTimeout(() => c.remove(), 1300);
     }
   }
-  function say(el, text) {
-    let b = el.querySelector(".xbubble");
-    if (!b) { b = document.createElement("span"); b.className = "xbubble"; b.setAttribute("role", "status"); el.appendChild(b); }
-    b.textContent = text;
-    b.classList.remove("is-on"); void b.offsetWidth; b.classList.add("is-on");
-    clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove("is-on"), 2600);
-  }
-  const pick = (list) => list[(Math.random() * list.length) | 0];
-  const GIFT_LINES = ["You deserve comfy days 💗", "Ho ho ho! Stay cosy 🎅", "Treat yourself, pookie ✨", "Cocoa, blankets, Pookie ☕", "Gift a friend some comfort 🎁", "Soft days ahead ❄️"];
 
   // ---------- falling snow over the whole page; flakes drift away from your finger or mouse ----------
   function snow() {
@@ -221,23 +212,23 @@
        <img class="xtree" src="${IMG}tree-900.webp" srcset="${IMG}tree-520.webp 520w, ${IMG}tree-900.webp 900w" sizes="(min-width: 900px) 40vw, 80vw" width="900" height="1187" alt="" aria-hidden="true">
        <span class="xsnowbed" aria-hidden="true"></span>
        <span class="xhoho" aria-hidden="true"><span>HO</span> <span>HO</span> <span>HO!</span></span>`);
-    // Each present is an open box, a Pookie pad hidden inside it, and a lid on top
-    const present = (c, h) => `<button class="xgift xgift--${c}" type="button" aria-label="Open a surprise gift">
-        <img class="xgift__pad" src="assets/img/pookie-pad-400.webp?v=3" width="400" height="638" alt="">
+    // Each present is a jack-in-the-box: an open box, a Pookie packet on a 3D spring hidden inside, and a lid
+    const present = (c, h, packet) => `<button class="xgift xgift--${c}" type="button" aria-label="Open a surprise gift">
+        <span class="xgift__pop" aria-hidden="true">
+          <img class="xgift__packet" src="assets/img/${packet}" alt="">
+          <span class="xgift__spring"></span>
+        </span>
         <img class="xgift__body" src="${IMG}gift-${c}-body.webp" width="260" height="${h}" alt="">
         <img class="xgift__lid" src="${IMG}gift-${c}-lid.webp" width="260" height="${h}" alt="">
       </button>`;
-    art.insertAdjacentHTML("beforeend", present("red", 252) + present("green", 250));
-    let first = true;
+    art.insertAdjacentHTML("beforeend", present("red", 252, "pookie-xl-6-pack-520.webp?v=4") + present("green", 250, "pookie-xxl-6-pack-520.webp?v=4"));
     art.querySelectorAll(".xgift").forEach((g) => {
       g.addEventListener("click", () => {
         if (g.classList.contains("is-open")) return;
         g.classList.add("is-open");
         const r = g.getBoundingClientRect();
-        setTimeout(() => confetti(r.left + r.width / 2, r.top + r.height * 0.2), calm ? 0 : 250);
-        say(g, first ? "HO HO HO! 🎅 A Pookie for you!" : pick(GIFT_LINES));
-        first = false;
-        setTimeout(() => g.classList.remove("is-open"), calm ? 2000 : 3200);
+        setTimeout(() => confetti(r.left + r.width / 2, r.top), calm ? 0 : 380);
+        setTimeout(() => g.classList.remove("is-open"), calm ? 2000 : 3800);
       });
     });
   }
