@@ -1,0 +1,19 @@
+# Pookie Pads on Netlify: the pages in public/ are served straight from Netlify's network,
+# and every /api/* request goes to netlify/functions/api.mjs (orders, payments, SMS, email, club).
+
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Photos, video and fonts rarely change: let browsers keep them for a week.
+# HTML, CSS and JS use Netlify's default (always checked), so updates show straight away.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

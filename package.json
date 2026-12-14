@@ -1,0 +1,15 @@
+{
+  "name": "pookie-pads-netlify",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pookie Pads by Azalea Hygiene: website, basket and orders, hosted on Netlify",
+  "scripts": {
+    "local": "node local-test.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "11.1.9"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
