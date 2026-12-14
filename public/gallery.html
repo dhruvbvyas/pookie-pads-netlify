@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=22">
+  <link rel="stylesheet" href="styles.css?v=23">
   <link rel="stylesheet" href="diwali.css?v=14">
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -56,6 +56,15 @@
         </a>
         <h1 class="section-title" id="gallery-title">The Pookie gallery</h1>
         <p class="section-lede">A closer look at every pack, pouch and pad. Tap any photo to see it big.</p>
+        <!-- Brand film: starts muted while on screen; tap the speaker to hear it -->
+        <div class="gallery__film">
+          <h2 class="gallery__film-title">Meet Pookie in 30 seconds</h2>
+          <div class="film__frame" data-jelly>
+            <video class="film__video" data-film controls muted loop playsinline preload="none" poster="assets/video/pookie-ad-poster.jpg" width="1280" height="720" aria-label="Pookie Pads ad: ultra-thin pads in XL and XXL, pouches of 6 and packs of 50, with the Pookie refund promise">
+              <source src="assets/video/pookie-ad-720.mp4?v=2" type="video/mp4">
+            </video>
+          </div>
+        </div>
         <ul class="gallery__grid">
           <li class="gallery__item gallery__item--big gallery__item--xxl" data-jelly>
             <button class="gallery__btn" type="button" data-full="assets/img/pookie-xxl-50-pack-1200.webp?v=2">
@@ -147,6 +156,6 @@
   </dialog>
 
   <script src="diwali.js?v=8" defer></script>
-  <script src="gallery.js?v=1" defer></script>
+  <script src="gallery.js?v=2" defer></script>
 </body>
 </html>

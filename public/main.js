@@ -98,20 +98,6 @@
     jellies.forEach(function (el) { el.classList.add("is-in"); });
   }
 
-  // Brand film: plays muted only while on screen; with reduced motion it waits for the viewer to press play
-  var film = $("[data-film]");
-  if (film) {
-    if (reduceMotion.matches || !("IntersectionObserver" in window)) {
-      film.controls = true;
-    } else {
-      new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) { film.play().catch(function () { film.controls = true; }); } else { film.pause(); }
-        });
-      }, { threshold: 0.4 }).observe(film);
-    }
-  }
-
   // Reviews: show the rest on request, and move focus to the first newly shown card
   var moreBtn = $("[data-more-reviews]");
   if (moreBtn) {

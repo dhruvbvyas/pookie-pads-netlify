@@ -46,6 +46,16 @@
     jellies.forEach(function (el) { el.classList.add("is-in"); });
   }
 
+  // ---------- Brand film: plays muted only while on screen; with reduced motion it waits for a tap on play ----------
+  var film = $("[data-film]");
+  if (film && "IntersectionObserver" in window && !reduceMotion.matches) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) film.play().catch(function () {}); else film.pause();
+      });
+    }, { threshold: 0.4 }).observe(film);
+  }
+
   // ---------- Photo viewer ----------
   var viewer = $("#viewer");
   var shots = $$(".gallery__btn");

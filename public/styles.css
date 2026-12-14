@@ -655,7 +655,8 @@ section { position: relative; }
 .wa-pick__note[hidden] { display: none; }
 
 /* Coming soon: panty liners. A dark card so the white liners stand out */
-.film { padding: var(--space-5) 0 0; text-align: center; }
+.gallery__film { margin: var(--space-4) 0 var(--space-5); text-align: center; }
+.gallery__film-title { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.1; }
 .film__frame {
   max-width: 960px; margin: var(--space-3) auto 0; overflow: hidden; border-radius: var(--r-lg);
   box-shadow: 0 24px 60px -28px rgba(59, 10, 42, .45);
