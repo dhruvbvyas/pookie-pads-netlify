@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gallery: Pookie Pads by Azalea Hygiene</title>
-  <meta name="description" content="Photos of every Pookie pack, pouch and pad by Azalea Hygiene.">
+  <meta name="description" content="Watch the Pookie Pads film by Azalea Hygiene: ultra-thin pads in XL and XXL.">
   <meta name="theme-color" content="#FFE3F0">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -55,60 +55,15 @@
           Back to home
         </a>
         <h1 class="section-title" id="gallery-title">The Pookie gallery</h1>
-        <p class="section-lede">A closer look at every pack, pouch and pad. Tap any photo to see it big.</p>
+        <p class="section-lede">Ultra-thin pads in XL and XXL, pouches of 6 and packs of 50. Tap the speaker to hear it.</p>
         <!-- Brand film: starts muted while on screen; tap the speaker to hear it -->
         <div class="gallery__film">
-          <h2 class="gallery__film-title">Meet Pookie in 30 seconds</h2>
           <div class="film__frame" data-jelly>
             <video class="film__video" data-film controls muted loop playsinline preload="none" poster="assets/video/pookie-ad-poster.jpg" width="1280" height="720" aria-label="Pookie Pads ad: ultra-thin pads in XL and XXL, pouches of 6 and packs of 50, with the Pookie refund promise">
               <source src="assets/video/pookie-ad-720.mp4?v=2" type="video/mp4">
             </video>
           </div>
         </div>
-        <ul class="gallery__grid">
-          <li class="gallery__item gallery__item--big gallery__item--xxl" data-jelly>
-            <button class="gallery__btn" type="button" data-full="assets/img/pookie-xxl-50-pack-1200.webp?v=2">
-              <img src="assets/img/pookie-xxl-50-pack-700.webp?v=2" width="700" height="496" alt="Pookie XXL 50-pad pack with a teal label">
-              <span class="gallery__cap">XXL, pack of 50</span>
-            </button>
-          </li>
-          <li class="gallery__item gallery__item--tall gallery__item--pink" data-jelly>
-            <button class="gallery__btn" type="button" data-full="assets/img/pookie-pad-700.webp?v=3">
-              <img src="assets/img/pookie-pad-400.webp?v=3" width="400" height="638" alt="Two ultra-thin Pookie pads with wings">
-              <span class="gallery__cap">Ultra-thin pad with wings</span>
-            </button>
-          </li>
-          <li class="gallery__item gallery__item--xl" data-jelly>
-            <button class="gallery__btn" type="button" data-full="assets/img/pookie-xl-6-pack-900.webp?v=4">
-              <img src="assets/img/pookie-xl-6-pack-520.webp?v=4" width="520" height="603" alt="Pookie XL 6-pad pouch with an orange label">
-              <span class="gallery__cap">XL, pouch of 6</span>
-            </button>
-          </li>
-          <li class="gallery__item gallery__item--xxl" data-jelly>
-            <button class="gallery__btn" type="button" data-full="assets/img/pookie-xxl-6-pack-900.webp?v=4">
-              <img src="assets/img/pookie-xxl-6-pack-520.webp?v=4" width="520" height="605" alt="Pookie XXL 6-pad pouch with a teal label">
-              <span class="gallery__cap">XXL, pouch of 6</span>
-            </button>
-          </li>
-          <li class="gallery__item gallery__item--wide gallery__item--xl" data-jelly>
-            <button class="gallery__btn" type="button" data-full="assets/img/pookie-xl-50-pack-1200.webp?v=2">
-              <img src="assets/img/pookie-xl-50-pack-700.webp?v=2" width="700" height="496" loading="lazy" alt="Pookie XL 50-pad pack with an orange label">
-              <span class="gallery__cap">XL, pack of 50</span>
-            </button>
-          </li>
-          <li class="gallery__item gallery__item--label gallery__item--xl" data-jelly>
-            <button class="gallery__btn" type="button" data-full="assets/img/pookie-xl-label-1100.webp">
-              <img src="assets/img/pookie-xl-label-560.webp" width="560" height="607" loading="lazy" alt="Pookie XL pack label: regular to medium flow, ultra thin">
-              <span class="gallery__cap">XL label</span>
-            </button>
-          </li>
-          <li class="gallery__item gallery__item--label gallery__item--xxl" data-jelly>
-            <button class="gallery__btn" type="button" data-full="assets/img/pookie-xxl-label-1100.webp">
-              <img src="assets/img/pookie-xxl-label-560.webp" width="560" height="607" loading="lazy" alt="Pookie XXL pack label: medium to heavy flow, ultra thin">
-              <span class="gallery__cap">XXL label</span>
-            </button>
-          </li>
-        </ul>
         <div class="gallery__cta">
           <a class="btn" href="./#pads">Shop pads</a>
           <a class="btn btn--ghost" href="./#fit">Find your fit</a>
@@ -139,23 +94,7 @@
     </div>
   </footer>
 
-  <dialog class="viewer" id="viewer" aria-label="Photo viewer">
-    <figure class="viewer__figure">
-      <img class="viewer__img" data-viewer-img src="" alt="">
-      <figcaption class="viewer__cap" data-viewer-cap></figcaption>
-    </figure>
-    <button class="viewer__btn viewer__close" type="button" data-viewer-close aria-label="Close photo">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-    </button>
-    <button class="viewer__btn viewer__prev" type="button" data-viewer-step="-1" aria-label="Previous photo">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-    <button class="viewer__btn viewer__next" type="button" data-viewer-step="1" aria-label="Next photo">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-  </dialog>
-
   <script src="diwali.js?v=8" defer></script>
-  <script src="gallery.js?v=2" defer></script>
+  <script src="gallery.js?v=3" defer></script>
 </body>
 </html>
