@@ -174,18 +174,19 @@
 .xgift > img { display: block; width: 100%; height: auto; }
 .xgift { container-type: inline-size; }
 .xgift__body { position: relative; z-index: 2; filter: drop-shadow(0 12px 12px rgba(0, 0, 0, .45)); }
-.xgift__lid { position: absolute; left: 0; top: 0; z-index: 3; transform-origin: 30% 45%; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .35)); }
+.xgift__lid { position: absolute; left: 0; top: 0; z-index: 4; transform-origin: 30% 45%; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .35)); }
 .xgift--red { width: 23%; left: -9%; bottom: -3%; --tilt: -4deg; }
-.xgift--green { width: 19%; right: 30%; bottom: -4%; --tilt: 5deg; animation-delay: -2s; }
+.xgift--green { width: 19%; right: 30%; bottom: -4%; --tilt: 5deg; --hole-x: 58%; animation-delay: -2s; }
 .xgift:hover { scale: 1.07; }
 
 /* Jack-in-the-box: a Pookie packet on a 3D spring, hidden inside until the lid flies off */
 .xgift__pop {
-  position: absolute; left: 50%; bottom: 56%; width: 80%; translate: -50% 0; z-index: 1;
+  position: absolute; left: var(--hole-x, 56%); bottom: 64%; width: 80%; translate: -50% 0; z-index: 3;
   display: flex; flex-direction: column; align-items: center; opacity: 0; pointer-events: none;
 }
 .xgift__packet { display: block; width: 100%; height: auto; transform-origin: 50% 100%; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .45)) drop-shadow(0 0 14px rgba(255, 231, 163, .45)); }
-.xgift__spring { width: 34%; height: 0; margin-top: -4%; background: url("assets/img/xmas/spring.webp?v=2") center / 100% 100% no-repeat; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, .4)); }
+.xgift__spring { width: 34%; height: 0; margin-top: -4%; background: url("assets/img/xmas/spring.webp?v=2") center / 100% 100% no-repeat; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, .4));
+  -webkit-mask-image: linear-gradient(to top, transparent 0, #000 30%); mask-image: linear-gradient(to top, transparent 0, #000 30%); }
 
 .xgift.is-open { animation: none; rotate: var(--tilt, 0deg); scale: 1; }
 .xgift.is-open .xgift__body { animation: xshake .35s ease-in-out; }
