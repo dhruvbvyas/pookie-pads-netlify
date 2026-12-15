@@ -185,7 +185,7 @@
   display: flex; flex-direction: column; align-items: center; opacity: 0; pointer-events: none;
 }
 .xgift__packet { display: block; width: 100%; height: auto; transform-origin: 50% 100%; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .45)) drop-shadow(0 0 14px rgba(255, 231, 163, .45)); }
-.xgift__spring { width: 26%; height: 0; margin-top: -4%; background: url("assets/img/xmas/spring.webp") center / 100% 100% no-repeat; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, .4)); }
+.xgift__spring { width: 34%; height: 0; margin-top: -4%; background: url("assets/img/xmas/spring.webp?v=2") center / 100% 100% no-repeat; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, .4)); }
 
 .xgift.is-open { animation: none; rotate: var(--tilt, 0deg); scale: 1; }
 .xgift.is-open .xgift__body { animation: xshake .35s ease-in-out; }
